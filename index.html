@@ -1,0 +1,378 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Father AI — built by Emanjani &amp; Co&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root { --bg:#0b0b0f; --panel:#13131a; --text:#f3f3f7; --muted:#9aa0a6; --accent:#6ee7ff; --brand:#7dd3fc; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body { margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a { color: var(--brand); text-decoration: none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.wrap { max-width: 980px; margin: 0 auto; padding: 18px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header { display:flex; gap:12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 { font-size: 22px; margin: 0; letter-spacing: 0.2px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.note { color: var(--muted); font-size: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pill { display:inline-flex; align-items:center; gap:8px; background:#0f1117; border:1px solid #1f2029; color:var(--muted); padding:6px 10px; border-radius: 999px; font-size: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.bar { display:flex; gap:8px; align-items:center; flex-wrap: wrap; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field { display:flex; gap:6px; align-items:center; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field input { background:#0f1117; color:var(--text); border:1px solid #1f2029; border-radius: 8px; padding:6px 8px; width: 160px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn { background: #0e7a96; color:white; border:0; padding: 10px 14px; border-radius: 12px; cursor: pointer; font-weight: 600; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn[disabled] { opacity: .6; cursor: not-allowed; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tiny { font-size: 11px; color: var(--muted); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>footer { margin: 18px 0 8px; color: var(--muted); font-size: 12px; display:flex; justify-content: space-between; align-items:center; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Landing */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hero { background: linear-gradient(180deg, #0f121a, #0b0b0f); border:1px solid #1b1d27; border-radius: 18px; padding: 24px; margin: 10px 0 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hero h2 { margin: 0 0 6px; font-size: 28px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hero p { margin: 6px 0 14px; color: var(--muted); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modes { display:flex; gap:10px; flex-wrap:wrap; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.mode { background:#0f1117; border:1px solid #20222d; border-radius: 12px; padding: 10px 12px; min-width: 180px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.mode b { display:block; margin-bottom: 4px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* App UI */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.app { display:none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.personas { display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 14px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.persona { background: var(--panel); border:1px solid #1f2029; padding: 12px; border-radius: 14px; cursor: pointer; transition: transform .05s ease; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.persona:hover { transform: translateY(-1px); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.persona.active { outline: 2px solid var(--accent); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.persona h3 { margin: 0 0 6px; font-size: 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.persona p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.3; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.chat { height: 58vh; background: var(--panel); border:1px solid #1f2029; border-radius: 14px; padding: 10px; overflow-y: auto; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.row { display:flex; gap: 10px; margin: 10px 0; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.msg { max-width: 78%; padding: 10px 12px; border-radius: 12px; line-height: 1.4; font-size: 14px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.u { justify-content: flex-end; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.u .msg { background: #2a2f3b; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.a .msg { background: #181a22; border: 1px solid #222433; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.input { display:flex; gap: 10px; margin-top: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>textarea { flex: 1; background:#0f1117; color:var(--text); border:1px solid #1f2029; border-radius: 12px; padding: 10px; resize: vertical; min-height: 44px; max-height: 160px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>details { margin-top: 12px; background:#0f1117; border:1px solid #1f2029; border-radius: 12px; padding: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.log { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 12px; white-space: pre-wrap; background:#0c0d12; border:1px solid #1a1c26; border-radius: 10px; padding:10px; margin-top:8px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;Father AI — built by Emanjani &amp; Co&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="note"&gt;Runs in your browser. No account. No server.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="pill" id="model-pill"&gt;Model: loading…&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="pill" id="status-pill"&gt;Status: idle&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Landing --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="hero" id="landing"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;Pick your dad. Get your life together.&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;This app runs locally with a small AI model. If your browser can’t run it, you’ll still get safe fallback advice so you can try the experience.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="modes"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mode"&gt;&lt;b&gt;Real Dad&lt;/b&gt;&lt;span&gt;Serious, old-school, no nonsense.&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mode"&gt;&lt;b&gt;Teddy Bear Daddy&lt;/b&gt;&lt;span&gt;Caring, soft, encouraging.&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mode"&gt;&lt;b&gt;Step Daddy&lt;/b&gt;&lt;span&gt;Snarky, playful, useful tip inside the joke.&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="margin-top:12px; display:flex; gap:10px; align-items:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="startBtn" class="btn"&gt;Start&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="tiny"&gt;Privacy: runs in your browser. Nothing uploaded.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- App --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="app" id="app"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bar" style="margin-bottom:10px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field"&gt;&lt;label for="name" class="tiny"&gt;Your name&lt;/label&gt;&lt;input id="name" placeholder="Ethan"/&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field"&gt;&lt;label for="goal" class="tiny"&gt;Main goal&lt;/label&gt;&lt;input id="goal" placeholder="Finish assignment"/&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="saveProfile" class="btn"&gt;Save&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="tiny" id="profileSaved"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="personas" id="personaList"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="persona active" data-key="real_dad"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Real Dad&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p&gt;Serious. Old school. No nonsense. Gets you moving.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="persona" data-key="teddy_bear"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Teddy Bear Daddy&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p&gt;Safe. Soft. Encouraging. Makes hard days lighter.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="persona" data-key="step_daddy"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Step Daddy&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p&gt;Snarky. Playful. Little roast with a useful tip.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="chat" id="chat"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="input"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;textarea id="prompt" placeholder="Type here…"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="send" class="btn" disabled&gt;Send&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tiny"&gt;General guidance only. If you need urgent help, call local services or 988 in the US.&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;summary&gt;Diagnostics &amp; Tests&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bar" style="margin:8px 0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="pill" id="gpu-pill"&gt;WebGPU: checking…&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="pill" id="cdn-pill"&gt;UMD: waiting…&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="run-tests" class="btn"&gt;Run tests&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="log" id="diag"&gt;(results)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;© &lt;span id="year"&gt;&lt;/span&gt; Emanjani &amp; Co&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tiny"&gt;No tracking. No sign-ups.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>(function(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (window.__fatherAIInit) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.__fatherAIInit = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Elements</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const landing = document.getElementById('landing');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const app = document.getElementById('app');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const startBtn = document.getElementById('startBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const year = document.getElementById('year');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>year.textContent = new Date().getFullYear();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const chatEl = document.getElementById('chat');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sendBtn = document.getElementById('send');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const promptEl = document.getElementById('prompt');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const statusPill = document.getElementById('status-pill');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const modelPill = document.getElementById('model-pill');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const personaEls = Array.from(document.querySelectorAll('.persona'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const nameEl = document.getElementById('name');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const goalEl = document.getElementById('goal');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const saveProfileBtn = document.getElementById('saveProfile');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const profileSaved = document.getElementById('profileSaved');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const diag = document.getElementById('diag');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const runBtn = document.getElementById('run-tests');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const gpuPill = document.getElementById('gpu-pill');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const cdnPill = document.getElementById('cdn-pill');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function log(s){ diag.textContent += (diag.textContent?"\n":"") + s; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function setStatus(s){ statusPill.textContent = 'Status: ' + s; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function showApp(){ landing.style.display = 'none'; app.style.display = 'block'; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Landing -&gt; App</p>
+<p class="p1"><span class="Apple-converted-space">    </span>startBtn.addEventListener('click', showApp);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Environment checks</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const hasWebGPU = !!(navigator &amp;&amp; navigator.gpu);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gpuPill.textContent = 'WebGPU: ' + (hasWebGPU ? 'available' : 'not available');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gpuPill.style.borderColor = hasWebGPU ? '#244' : '#642';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Safe UMD loader (no hard reference until present)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function loadWebLLM(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (window.webllm &amp;&amp; window.webllm.CreateMLCEngine) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cdnPill.textContent = 'UMD: present';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cdnPill.textContent = 'UMD: loading…';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const urls = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'https://unpkg.com/@mlc-ai/web-llm/dist/web-llm.min.js',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm/dist/web-llm.min.js'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (const u of urls){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>await new Promise((resolve, reject)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const s = document.createElement('script');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>s.src = u;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>s.async = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>s.crossOrigin = 'anonymous';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>s.onload = resolve;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>s.onerror = ()=&gt; reject(new Error('Failed to load ' + u));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.head.appendChild(s);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>});</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (window.webllm &amp;&amp; window.webllm.CreateMLCEngine){</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cdnPill.textContent = 'UMD: loaded';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return true;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}catch(e){ /* try next */ }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cdnPill.textContent = 'UMD: missing';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Personas</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const PERSONA_SYSTEM = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>real_dad: (name, goal) =&gt; `You are Real Dad. Be firm, never cruel. Keep replies concise. Push ${name||'the user'} toward action on their main goal: ${goal||'their priority'}. End every reply with one concrete action for today.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>teddy_bear: (name, goal) =&gt; `You are Teddy Bear Daddy. Listen first, validate, then give one practical step. Help ${name||'the user'} on ${goal||'their priority'}. End with a kind, doable action for today.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>step_daddy: (name, goal) =&gt; `You are Step Daddy. Playful sarcasm allowed, never unsafe. Keep it short with a useful tip hidden in the joke. Nudge ${name||'the user'} toward ${goal||'their priority'}. End with a tiny action. Drop jokes if user is distressed.`</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Profile</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const profile = JSON.parse(localStorage.getItem('fatherai_profile')||'{}');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (profile.name) nameEl.value = profile.name;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (profile.goal) goalEl.value = profile.goal;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function addBubble(role, text){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const row = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>row.className = 'row ' + (role==='user'?'u':'a');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const msg = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>msg.className = 'msg';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>msg.textContent = text;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>row.appendChild(msg);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>chatEl.appendChild(row);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>chatEl.scrollTop = chatEl.scrollHeight;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let currentPersona = 'real_dad';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let engine = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let messages = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function setPersona(key){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentPersona = key;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>personaEls.forEach(p=&gt;p.classList.toggle('active', p.dataset.key===key));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const name = (nameEl.value||'').trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const goal = (goalEl.value||'').trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>messages = [{ role:'system', content: PERSONA_SYSTEM[key](name, goal) }];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>chatEl.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>addBubble('assistant', {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>real_dad: 'Pick one win for today. Say it in one line.',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>teddy_bear: 'I am here. What feels heavy today? We will take one small step.',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>step_daddy: 'Alright champ, what chaos are we fixing in five minutes or less?'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}[key]);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.persona').forEach(el=&gt; el.addEventListener('click', ()=&gt; setPersona(el.dataset.key)) );</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveProfileBtn.addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const name = (nameEl.value||'').trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const goal = (goalEl.value||'').trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem('fatherai_profile', JSON.stringify({ name, goal }));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>profileSaved.textContent = 'Saved.';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(()=&gt; profileSaved.textContent = '', 1200);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(messages.length &amp;&amp; messages[0].role==='system'){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>messages[0] = { role:'system', content: PERSONA_SYSTEM[currentPersona](name, goal) };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function boot(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStatus('initializing');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>modelPill.textContent = 'Model: Llama-3.1-8B-Instruct-q4f16_1-MLC';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setPersona('real_dad');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ok = await loadWebLLM();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!ok) throw new Error('WebLLM UMD not available (CSP/Network/Blocked)');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (hasWebGPU){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setStatus('loading model');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>engine = await window.webllm.CreateMLCEngine('Llama-3.1-8B-Instruct-q4f16_1-MLC', { gpuInferenceOnly: true });</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setStatus('ready');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>throw new Error('WebGPU not available');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sendBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}catch(err){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.warn('[Degraded mode]', err &amp;&amp; err.message ? err.message : err);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStatus('degraded');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addBubble('assistant', 'Local model unavailable. Running fallback mode so you can still test. Tip: use Chrome/Edge on desktop with WebGPU.');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sendBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function send(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const text = (promptEl.value||'').trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!text) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>addBubble('user', text);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>promptEl.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>messages.push({ role:'user', content: text });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setStatus('thinking');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sendBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!(engine &amp;&amp; engine.chat &amp;&amp; engine.chat.completions)){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const hint = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>real_dad: 'Action: pick the smallest task and finish it before opening another app.',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>teddy_bear: 'Tiny step: drink water, breathe, and write one helpful sentence.',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>step_daddy: 'Micro-mission: five minutes, one task, then brag to me.'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}[currentPersona];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const reply = `Local model unavailable. ${hint}`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>messages.push({ role:'assistant', content: reply });</p>
+<p class="p1"><span class="Apple-converted-space">          </span>addBubble('assistant', reply);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setStatus('ready');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const result = await engine.chat.completions.create({</p>
+<p class="p1"><span class="Apple-converted-space">          </span>messages,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>stream: true,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>temperature: currentPersona==='step_daddy' ? 0.9 : 0.7,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>max_tokens: 240</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let reply = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for await (const part of result){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const delta = part.choices?.[0]?.delta?.content || '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(delta){ reply += delta; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>messages.push({ role:'assistant', content: reply });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addBubble('assistant', reply);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStatus('ready');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}catch(err){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error(err);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStatus('error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addBubble('assistant', 'Model error. Try again. If this keeps happening, reload the page.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}finally{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sendBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>sendBtn.addEventListener('click', send);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>promptEl.addEventListener('keydown', (e)=&gt;{ if(e.key==='Enter' &amp;&amp; !e.shiftKey){ e.preventDefault(); send(); } });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Boot only when the user clicks Start (looks more intentional)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>startBtn.addEventListener('click', boot);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Tests</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function assert(cond, label){ log((cond ? '✓ ' : '✗ ') + label); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function runTests(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>diag.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>assert(typeof PERSONA_SYSTEM.real_dad('E','G') === 'string', 'Real Dad prompt returns a string');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>assert(typeof PERSONA_SYSTEM.teddy_bear('E','G') === 'string', 'Teddy Bear prompt returns a string');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>assert(typeof PERSONA_SYSTEM.step_daddy('E','G') === 'string', 'Step Daddy prompt returns a string');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>setPersona('real_dad');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>assert(chatEl.textContent.toLowerCase().includes('pick one win'), 'Real Dad intro visible');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setPersona('teddy_bear');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>assert(chatEl.textContent.toLowerCase().includes('i am here'), 'Teddy Bear intro visible');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setPersona('step_daddy');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>assert(chatEl.textContent.toLowerCase().includes('what chaos'), 'Step Daddy intro visible');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>assert(typeof loadWebLLM === 'function', 'Loader function defined');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const hasGlobal = !!(window.webllm &amp;&amp; window.webllm.CreateMLCEngine);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>assert(hasGlobal || statusPill.textContent.includes('degraded') || statusPill.textContent.includes('ready'),</p>
+<p class="p1"><span class="Apple-converted-space">               </span>'Either WebLLM loaded or degraded mode active');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>assert(typeof navigator !== 'undefined', 'Navigator present');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>assert(typeof hasWebGPU === 'boolean', 'WebGPU flag computable');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>log('Tests finished.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}catch(e){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>log('Test crash: ' + (e &amp;&amp; e.message ? e.message : e));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (runBtn) runBtn.addEventListener('click', runTests);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>})();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
